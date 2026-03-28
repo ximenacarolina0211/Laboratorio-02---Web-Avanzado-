@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "API Estudiantes - Pruebas Completas",
+    "description": "Colección de 12 pruebas para validar el API de estudiantes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Crear sin Nombre (VALIDACIÓN FALLIDA)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"juan@example.com\",\n  \"carrera\": \"Ingeniería\",\n  \"phone\": \"1234567890\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "2. Crear sin Email (VALIDACIÓN FALLIDA)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Carlos\",\n  \"carrera\": \"Administración\",\n  \"phone\": \"1234567890\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "3. Crear sin Carrera (VALIDACIÓN FALLIDA)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Diego\",\n  \"email\": \"diego@example.com\",\n  \"phone\": \"1234567890\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "4. Crear sin Teléfono (VALIDACIÓN FALLIDA)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Elena\",\n  \"email\": \"elena@example.com\",\n  \"carrera\": \"Ingeniería\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "5. Crear con TODOS los datos (ÉXITO)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Miriam\",\n  \"email\": \"miriam@example.com\",\n  \"carrera\": \"Medicina\",\n  \"phone\": \"9876543210\",\n  \"grade\": 17,\n  \"estado\": \"Activo\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "6. Listar todos los estudiantes (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:4000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "7. Obtener estudiante por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:4000/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "8. Listar por estado Activo (POST FILTER)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"Activo\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/ListByStatus",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["ListByStatus"]
+        }
+      }
+    },
+    {
+      "name": "9. Listar por estado Inactivo (POST FILTER)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"Inactivo\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/ListByStatus",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["ListByStatus"]
+        }
+      }
+    },
+    {
+      "name": "10. Listar por promedio >= 15 (POST FILTER)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"minGrade\": 15\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/ListByGrade",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["ListByGrade"]
+        }
+      }
+    },
+    {
+      "name": "11. Actualizar estudiante (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"grade\": 19,\n  \"estado\": \"Inactivo\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "12. Eliminar estudiante (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:4000/students/4",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["students", "4"]
+        }
+      }
+    }
+  ]
+}
