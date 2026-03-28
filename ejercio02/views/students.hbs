@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Estudiantes</title>
+</head>
+<body>
+    <h1>Lista de Estudiantes</h1>
+    
+    <table border="1">
+        <tr>
+            <th>Nombre</th>
+            <th>Nota</th>
+            <th>Estado</th>
+        </tr>
+        {{#each students}}
+            {{#if (gt this.grade 15)}}
+                <tr>
+                    <td>{{this.name}}</td>
+                    <td>{{this.grade}}</td>
+                    <td>Destacado</td>
+                </tr>
+            {{else}}
+                <tr>
+                    <td>{{this.name}}</td>
+                    <td>{{this.grade}}</td>
+                    <td>Regular</td>
+                </tr>
+            {{/if}}
+        {{/each}}
+    </table>
+    
+    <h2>EstadIsticas</h2>
+    <p>Total de Estudiantes: {{totalStudents}}</p>
+    <p>Estudiantes Destacados: {{outstandingCount}}</p>
+    <p>Promedio de la Clase: {{classAverage}}</p>
+    
+    <a href="/">Volver a Inicio</a>
+    <a href="/about">Ver Informacion del Curso</a>
+</body>
+</html>
